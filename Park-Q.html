@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Park-Q | สติกเกอร์จอดรถอัจฉริยะ เปลี่ยนเบอร์โทรให้เป็น QR Code</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt -->
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            yellow: '#FFD600',
+                            black: '#121212',
+                            darkgray: '#1F1F1F'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Prompt', sans-serif; scroll-behavior: smooth; }
+        .gradient-text {
+            background: linear-gradient(45deg, #FFD600, #FFAA00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .mockup-phone {
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            border: 8px solid #121212;
+            border-radius: 30px;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="bg-white text-brand-black">
+
+    <!-- NAV BAR -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-100 py-4">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="text-2xl font-extrabold flex items-center gap-2">
+                <div class="w-8 h-8 bg-brand-yellow rounded-lg flex items-center justify-center text-brand-black"><i class="fas fa-car"></i></div>
+                Park-Q
+            </a>
+            <div class="hidden md:flex gap-8 text-sm font-medium text-gray-600">
+                <a href="#problem" class="hover:text-brand-yellow transition">ปัญหาที่เจอ</a>
+                <a href="#features" class="hover:text-brand-yellow transition">ฟีเจอร์</a>
+                <a href="#reviews" class="hover:text-brand-yellow transition">รีวิว</a>
+            </div>
+            <a href="#order" class="bg-brand-black text-white px-6 py-2.5 rounded-full font-bold shadow-lg hover:bg-gray-800 transition transform hover:scale-105">
+                สั่งซื้อเลย
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="pt-32 pb-20 bg-brand-black text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-brand-yellow opacity-10 blur-[100px] rounded-full translate-x-1/2"></div>
+        <div class="container mx-auto px-6 flex flex-col md:flex-row items-center gap-12 relative z-10">
+            <div class="md:w-1/2 text-center md:text-left" data-aos="fade-up">
+                <div class="inline-block bg-gray-800 px-4 py-1 rounded-full text-brand-yellow text-xs font-bold mb-4">🚀 นวัตกรรมใหม่ 2025</div>
+                <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-6">
+                    เลิกแปะเบอร์โทร...<br>
+                    <span class="text-brand-yellow">เลิกเสี่ยงมิจฉาชีพ</span>
+                </h1>
+                <p class="text-gray-400 text-lg mb-8 max-w-lg mx-auto md:mx-0">
+                    เปลี่ยนกระดาษแปะหน้ารถ เป็น "สติกเกอร์ QR Code อัจฉริยะ"
+                    <br>ติดต่อได้เมื่อจอดขวาง โดยเบอร์คุณไม่รั่วไหล พร้อมระบบช่วยจำที่จอดรถ
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <a href="#order" class="bg-brand-yellow text-brand-black px-8 py-4 rounded-xl font-bold text-lg shadow-[0_0_20px_rgba(255,214,0,0.4)] hover:bg-yellow-400 transition">
+                        สั่งซื้อชุดเริ่มต้น 159.-
+                    </a>
+                    <a href="#video" class="border border-gray-600 px-8 py-4 rounded-xl font-bold hover:bg-gray-800 transition flex items-center justify-center gap-2">
+                        <i class="fas fa-play-circle"></i> ดูวิธีใช้
+                    </a>
+                </div>
+            </div>
+            <div class="md:w-1/2 relative" data-aos="fade-left">
+                <!-- Mockup Product -->
+                <div class="relative z-10 transform rotate-[-5deg] hover:rotate-0 transition duration-500">
+                    <img src="https://placehold.co/600x400/1a1a1a/FFD600?text=Park-Q+Sticker+Set" class="rounded-2xl shadow-2xl border-4 border-gray-800" alt="Park-Q Sticker">
+                    <div class="absolute -bottom-10 -left-10 bg-white text-brand-black p-4 rounded-xl shadow-xl flex items-center gap-3 animate-bounce">
+                        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-green-600 text-xl"><i class="fas fa-shield-alt"></i></div>
+                        <div>
+                            <div class="font-bold">ปลอดภัย 100%</div>
+                            <div class="text-xs text-gray-500">ไม่โชว์เบอร์จริง</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROBLEM SECTION -->
+    <section id="problem" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold mb-12">คุณกำลังเสี่ยงกับเรื่องพวกนี้อยู่ไหม?</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-3xl shadow-sm hover:shadow-lg transition" data-aos="fade-up" data-aos-delay="0">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center text-red-500 text-3xl mx-auto mb-6"><i class="fas fa-user-secret"></i></div>
+                    <h3 class="text-xl font-bold mb-3">แก๊งคอลเซ็นเตอร์</h3>
+                    <p class="text-gray-500">เบอร์โทรที่แปะหน้ารถ คือขุมทรัพย์ของมิจฉาชีพและโรคจิตที่โทรมากวนใจ</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm hover:shadow-lg transition" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center text-orange-500 text-3xl mx-auto mb-6"><i class="fas fa-search-location"></i></div>
+                    <h3 class="text-xl font-bold mb-3">เดินหาจนขาลาก</h3>
+                    <p class="text-gray-500">จอดรถในห้างใหญ่ กลับมาจำไม่ได้ว่าจอดชั้นไหน เสียเวลาเดินหาเป็นชั่วโมง</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm hover:shadow-lg transition" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-blue-500 text-3xl mx-auto mb-6"><i class="fas fa-file-invoice-dollar"></i></div>
+                    <h3 class="text-xl font-bold mb-3">ลืมต่อ พรบ.</h3>
+                    <p class="text-gray-500">งานยุ่งจนลืมดูวันหมดอายุ โดนปรับ หรือเกิดเหตุแล้วประกันไม่คุ้มครอง</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOLUTION / FEATURES -->
+    <section id="features" class="py-20 overflow-hidden">
+        <div class="container mx-auto px-6">
+            <!-- Feature 1 -->
+            <div class="flex flex-col md:flex-row items-center gap-12 mb-20">
+                <div class="md:w-1/2" data-aos="fade-right">
+                    <img src="https://placehold.co/500x500/f3f4f6/121212?text=Privacy+Call+Screen" class="rounded-3xl shadow-xl mx-auto mockup-phone">
+                </div>
+                <div class="md:w-1/2" data-aos="fade-left">
+                    <h3 class="text-brand-yellow font-bold text-lg mb-2">PRIVACY FIRST</h3>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">สแกนปุ๊บ โทรหาได้ทันที<br>โดย "ไม่เห็นเบอร์"</h2>
+                    <p class="text-gray-600 text-lg mb-6">
+                        เมื่อมีคนสแกน QR ของคุณ เขาจะกดปุ่ม "โทรฉุกเฉิน" ได้ทันที ระบบจะเชื่อมต่อสายหากันโดยที่ <strong class="text-brand-black">ไม่มีใครเห็นเบอร์จริงของใคร</strong> ปลอดภัยทั้งผู้โทรและผู้รับ
+                    </p>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-3"><i class="fas fa-check-circle text-green-500"></i> ป้องกันเบอร์โทรหลุด 100%</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check-circle text-green-500"></i> เลือกรับแจ้งเตือนผ่าน Line ได้</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="flex flex-col md:flex-row-reverse items-center gap-12">
+                <div class="md:w-1/2" data-aos="fade-left">
+                    <img src="https://placehold.co/500x500/f3f4f6/121212?text=Snap+%26+Remember" class="rounded-3xl shadow-xl mx-auto mockup-phone">
+                </div>
+                <div class="md:w-1/2" data-aos="fade-right">
+                    <h3 class="text-brand-yellow font-bold text-lg mb-2">SNAP & REMEMBER</h3>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">แค่ "ถ่ายรูปเสา"<br>AI จะจำที่จอดให้คุณ</h2>
+                    <p class="text-gray-600 text-lg mb-6">
+                        ไม่ต้องพิมพ์เองให้เมื่อย แค่สแกน QR ของตัวเองตอนจอด แล้วถ่ายรูปเสาจอดรถ ระบบ AI จะอ่านเลขเสาและชั้นให้เองอัตโนมัติ พร้อมเก็บพิกัด GPS ไว้ให้เดินกลับมาถูกทาง
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING & ORDER -->
+    <section id="order" class="py-20 bg-brand-black text-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">เป็นเจ้าของ Park-Q วันนี้</h2>
+                <p class="text-gray-400">จ่ายครั้งเดียวจบ ไม่มีรายเดือนแอบแฝง</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto bg-white text-brand-black rounded-3xl overflow-hidden flex flex-col md:flex-row shadow-2xl">
+                <!-- Product Info -->
+                <div class="md:w-1/2 p-8 md:p-12 bg-gray-50">
+                    <h3 class="text-2xl font-bold mb-2">Park-Q Smart Sticker</h3>
+                    <div class="text-4xl font-extrabold text-brand-yellow mb-6">฿159 <span class="text-lg text-gray-400 font-normal line-through">฿299</span></div>
+                    
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 bg-brand-yellow rounded-full flex items-center justify-center"><i class="fas fa-check"></i></div>
+                            <span>สติกเกอร์ PVC 3M เกรดพรีเมียม (2 แผ่น)</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 bg-brand-yellow rounded-full flex items-center justify-center"><i class="fas fa-check"></i></div>
+                            <span>ทนแดด ทนฝน สีไม่ซีด 3 ปี</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 bg-brand-yellow rounded-full flex items-center justify-center"><i class="fas fa-check"></i></div>
+                            <span>ใช้งานระบบแอปฟรีตลอดชีพ</span>
+                        </div>
+                    </div>
+                    <img src="https://placehold.co/400x200/e5e7eb/a3a3a3?text=Sticker+Preview" class="rounded-xl w-full">
+                </div>
+
+                <!-- Order Form -->
+                <div class="md:w-1/2 p-8 md:p-12">
+                    <h3 class="text-xl font-bold mb-6">กรอกข้อมูลจัดส่ง</h3>
+                    <form id="order-form" class="space-y-4">
+                        <input type="text" placeholder="ชื่อ-นามสกุล" required class="w-full bg-gray-100 border-0 rounded-xl px-4 py-3 focus:ring-2 focus:ring-brand-yellow">
+                        <input type="tel" placeholder="เบอร์โทรศัพท์" required class="w-full bg-gray-100 border-0 rounded-xl px-4 py-3 focus:ring-2 focus:ring-brand-yellow">
+                        <textarea placeholder="ที่อยู่จัดส่ง" rows="3" required class="w-full bg-gray-100 border-0 rounded-xl px-4 py-3 focus:ring-2 focus:ring-brand-yellow"></textarea>
+                        
+                        <div class="pt-4">
+                            <p class="text-sm font-bold mb-3">เลือกวิธีการชำระเงิน</p>
+                            <div class="grid grid-cols-2 gap-3">
+                                <label class="cursor-pointer border-2 border-brand-yellow bg-yellow-50 rounded-xl p-3 flex items-center gap-2">
+                                    <input type="radio" name="payment" checked class="accent-brand-yellow">
+                                    <span class="text-sm font-bold">QR PromptPay</span>
+                                </label>
+                                <label class="cursor-pointer border-2 border-gray-200 rounded-xl p-3 flex items-center gap-2 opacity-50">
+                                    <input type="radio" name="payment" disabled>
+                                    <span class="text-sm">บัตรเครดิต (เร็วๆนี้)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="button" onclick="openPaymentModal()" class="w-full bg-brand-black text-white font-bold py-4 rounded-xl hover:bg-gray-800 transition shadow-lg mt-4">
+                            ชำระเงิน (159 บาท)
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-white py-10 border-t border-gray-800">
+        <div class="container mx-auto px-6 text-center md:text-left">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <h2 class="text-2xl font-bold flex items-center justify-center md:justify-start gap-2">
+                        <i class="fas fa-car text-brand-yellow"></i> Park-Q
+                    </h2>
+                    <p class="text-gray-500 mt-2">บริษัท พาร์คคิว เทคโนโลยี จำกัด</p>
+                </div>
+                <div class="flex gap-6 text-2xl">
+                    <a href="#" class="text-gray-400 hover:text-brand-yellow"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-brand-yellow"><i class="fab fa-line"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-brand-yellow"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-gray-800 text-center text-gray-500 text-sm">
+                &copy; 2025 Park-Q. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- PAYMENT MODAL (SIMULATION) -->
+    <div id="payment-modal" class="fixed inset-0 z-[100] bg-black/90 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center relative">
+            <button onclick="closePaymentModal()" class="absolute top-4 right-4 text-gray-400 hover:text-black"><i class="fas fa-times text-xl"></i></button>
+            
+            <h3 class="text-xl font-bold mb-2">สแกนเพื่อชำระเงิน</h3>
+            <p class="text-gray-500 text-sm mb-6">ยอดชำระ: 159.00 บาท</p>
+            
+            <div class="bg-blue-50 p-4 rounded-xl mb-6 inline-block border-2 border-blue-100">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/d/d0/QR_code_for_mobile_English_Wikipedia.svg" class="w-48 h-48 mx-auto opacity-80">
+                <div class="mt-2 flex items-center justify-center gap-2">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c5/PromptPay-logo.png" class="h-6">
+                    <span class="text-xs font-bold text-blue-800">Park-Q Co., Ltd.</span>
+                </div>
+            </div>
+
+            <div class="space-y-3">
+                <label class="block w-full border-2 border-dashed border-gray-300 rounded-xl p-4 cursor-pointer hover:bg-gray-50 transition">
+                    <div class="text-gray-500 text-sm flex flex-col items-center gap-2">
+                        <i class="fas fa-cloud-upload-alt text-2xl"></i>
+                        <span>แนบสลิปการโอนเงิน</span>
+                    </div>
+                    <input type="file" class="hidden" onchange="handleSlipUpload(this)">
+                </label>
+                <div id="slip-preview" class="hidden text-green-600 text-sm font-bold"><i class="fas fa-check-circle"></i> แนบสลิปเรียบร้อย</div>
+                
+                <button onclick="completeOrder()" class="w-full bg-brand-yellow text-brand-black font-bold py-3 rounded-xl shadow-lg hover:brightness-105">
+                    แจ้งชำระเงิน
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUCCESS MODAL -->
+    <div id="success-modal" class="fixed inset-0 z-[100] bg-black/90 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-8 text-center">
+            <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6 text-green-500 text-4xl">
+                <i class="fas fa-check"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-2">สั่งซื้อสำเร็จ!</h3>
+            <p class="text-gray-500 mb-8">เราได้รับข้อมูลการสั่งซื้อแล้ว<br>สินค้าจะจัดส่งภายใน 1-2 วัน</p>
+            
+            <div class="bg-gray-50 p-4 rounded-xl mb-6 text-left">
+                <p class="text-xs text-gray-400 uppercase font-bold mb-1">สิ่งที่ต้องทำถัดไป</p>
+                <p class="text-sm text-brand-black">เมื่อได้รับสติกเกอร์แล้ว ให้สแกน QR Code บนสติกเกอร์เพื่อ <strong>"ลงทะเบียนจับคู่รถ"</strong> ได้ทันที</p>
+            </div>
+
+            <a href="park-q-mvp.html" class="block w-full bg-brand-black text-white font-bold py-3 rounded-xl hover:bg-gray-800 transition">
+                ลองเล่นระบบ App (Demo)
+            </a>
+        </div>
+    </div>
+
+    <script>
+        AOS.init();
+
+        function openPaymentModal() {
+            const form = document.getElementById('order-form');
+            if(form.checkValidity()) {
+                document.getElementById('payment-modal').classList.remove('hidden');
+            } else {
+                form.reportValidity();
+            }
+        }
+
+        function closePaymentModal() {
+            document.getElementById('payment-modal').classList.add('hidden');
+        }
+
+        function handleSlipUpload(input) {
+            if(input.files.length > 0) {
+                document.getElementById('slip-preview').classList.remove('hidden');
+            }
+        }
+
+        function completeOrder() {
+            // Simulate API call
+            const btn = event.target;
+            btn.innerText = "กำลังตรวจสอบ...";
+            setTimeout(() => {
+                closePaymentModal();
+                document.getElementById('success-modal').classList.remove('hidden');
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
